@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jack Roarty</title>
+<meta name="description" content="Jack Roarty works where technology meets public policy.">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='black'/%3E%3Ccircle cx='16' cy='16' r='5' fill='white'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/Inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+  /* Inter, stored with the site (license in fonts/OFL.txt). No calls to Google. */
+  @font-face {
+    font-family: "Inter";
+    font-style: normal;
+    font-weight: 400 700;
+    font-display: swap;
+    src: url("fonts/Inter-latin.woff2") format("woff2");
+  }
+
+  :root {
+    --bg: #000;
+    --fg: #f5f5f5;
+    --muted: #8c8c8c;
+    --line: rgba(255, 255, 255, 0.12);
+    --ease: cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html, body { background: var(--bg); }
+
+  body {
+    color: var(--fg);
+    font-family: "Inter", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+    font-optical-sizing: auto;
+    font-size: 18px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    min-height: 100vh;
+    min-height: 100svh;
+  }
+
+  /* The one mouse interaction: a faint light that drifts after the cursor. */
+  .glow {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0;
+    transition: opacity 1.4s var(--ease);
+    background: radial-gradient(520px circle at var(--x, 50%) var(--y, 50%),
+                rgba(255, 255, 255, 0.055), transparent 65%);
+  }
+  body.pointer-in .glow { opacity: 1; }
+
+  main {
+    position: relative;
+    z-index: 1;
+    max-width: 880px;
+    margin: 0 auto;
+    /* Top and bottom fifths stay empty; everything sits in the middle three-fifths. */
+    padding: 20vh clamp(24px, 6vw, 64px);
+    padding-block: 20svh;
+    min-height: 100vh;
+    min-height: 100svh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  h1 {
+    font-size: clamp(2.1rem, 2.8vw, 2.5rem);
+    font-weight: 600;
+    letter-spacing: -0.025em;
+    line-height: 1.2;
+  }
+  h1 span { display: inline-block; }
+
+  .thesis {
+    margin-top: 6px;
+    font-size: 1.1rem;
+    line-height: 1.45;
+    letter-spacing: -0.005em;
+    color: var(--muted);
+    max-width: 34ch;
+    text-wrap: balance;
+  }
+  .thesis b { color: var(--fg); font-weight: 600; }
+
+  .work {
+    list-style: none;
+    margin-top: clamp(20px, 6vh, 56px);
+    max-width: 780px;
+    border-top: 1px solid var(--line);
+  }
+  .work li {
+    display: grid;
+    grid-template-columns: 8.5rem 1fr;
+    gap: 1.5rem;
+    padding: clamp(8px, 1.8vh, 18px) 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .label { font-weight: 600; color: var(--fg); }
+  .desc { color: var(--muted); }
+  .desc b { color: var(--fg); font-weight: 600; }
+
+  a {
+    color: var(--fg);
+    text-decoration: none;
+    background-image: linear-gradient(currentColor, currentColor);
+    background-size: 0% 1px;
+    background-position: 0 100%;
+    background-repeat: no-repeat;
+    transition: background-size 0.6s var(--ease);
+  }
+  a:hover, a:focus-visible { background-size: 100% 1px; outline: none; }
+  .arrow { color: var(--muted); margin-left: 0.15em; }
+
+  /* Everything swoops up into view, one piece after another. */
+  .rise {
+    opacity: 0;
+    transform: translateY(26px);
+    filter: blur(8px);
+    animation: rise 1.7s var(--ease) forwards;
+    animation-delay: calc(var(--i, 0) * 130ms + 200ms);
+  }
+  @keyframes rise {
+    to { opacity: 1; transform: none; filter: blur(0); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .rise { animation: none; opacity: 1; transform: none; filter: none; }
+    .glow { display: none; }
+  }
+
+  @media (max-width: 640px) {
+    body { font-size: 16px; line-height: 1.5; }
+    .thesis { font-size: 1rem; }
+    .work { margin-top: clamp(18px, 4vh, 40px); }
+    .work li { grid-template-columns: 1fr; gap: 0; padding: clamp(6px, 1.2vh, 12px) 0; }
+  }
+</style>
+</head>
+<body>
+<div class="glow" aria-hidden="true"></div>
+
+<main>
+  <h1><span class="rise" style="--i:0">Jack</span> <span class="rise" style="--i:1">Roarty</span></h1>
+
+  <p class="thesis rise" style="--i:3">I work where <b>technology</b> meets <b>public&nbsp;policy</b>.</p>
+
+  <ul class="work">
+    <li class="rise" style="--i:5">
+      <span class="label">Notice</span>
+      <span class="desc">An early-stage startup to <b>improve privacy</b> at businesses, universities, medical clinics, and more. Part of a Columbia venture competition.</span>
+    </li>
+    <li class="rise" style="--i:6">
+      <span class="label">Writing</span>
+      <span class="desc">Essays on <a href="https://jackroarty.substack.com/" target="_blank" rel="noopener">Substack</a><span class="arrow">↗</span></span>
+    </li>
+    <li class="rise" style="--i:7">
+      <span class="label">Elsewhere</span>
+      <span class="desc"><a href="https://www.linkedin.com/in/jackroarty/" target="_blank" rel="noopener">LinkedIn</a><span class="arrow">↗</span></span>
+    </li>
+    <li class="rise" style="--i:8">
+      <span class="label">Contact</span>
+      <span class="desc"><a href="mailto:jack@roarty.net">jack@roarty.net</a></span>
+    </li>
+  </ul>
+</main>
+
+<script>
+  (function () {
+    var fine = matchMedia("(hover: hover) and (pointer: fine)").matches;
+    var still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (!fine || still) return;
+
+    var glow = document.querySelector(".glow");
+    var tx = innerWidth / 2, ty = innerHeight / 2, x = tx, y = ty, frame = null;
+
+    function tick() {
+      x += (tx - x) * 0.07;
+      y += (ty - y) * 0.07;
+      glow.style.setProperty("--x", x + "px");
+      glow.style.setProperty("--y", y + "px");
+      frame = Math.abs(tx - x) + Math.abs(ty - y) > 0.5 ? requestAnimationFrame(tick) : null;
+    }
+
+    addEventListener("pointermove", function (e) {
+      tx = e.clientX; ty = e.clientY;
+      document.body.classList.add("pointer-in");
+      if (!frame) frame = requestAnimationFrame(tick);
+    }, { passive: true });
+
+    document.documentElement.addEventListener("pointerleave", function () {
+      document.body.classList.remove("pointer-in");
+    });
+  })();
+</script>
+</body>
+</html>
