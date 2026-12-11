@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="robots" content="noindex, nofollow" />
+<title>Deepword</title>
+  <script type="module" crossorigin src="./assets/index-B-rzCal-.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-BlNY0VXO.css">
+</head>
+<body class="in-menu">
+<div id="app">
+  <main>
+    <section id="stage">
+      <canvas id="gl"></canvas>
+      <div id="drag"></div>
+      <div id="hud">
+        <span id="timer">0:00</span>
+        <button id="pause" class="icon" title="Pause">
+          <svg class="i-pause" viewBox="0 0 24 24"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>
+          <svg class="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg>
+        </button>
+        <button id="settings-btn" class="icon" title="Settings">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="9" stroke-width="3" stroke-dasharray="3.3 3.77"/><circle cx="12" cy="12" r="5.8" stroke-width="3.2"/></svg>
+        </button>
+        <button id="menu-btn" class="icon" title="Main menu">
+          <svg viewBox="0 0 24 24"><rect x="4" y="6" width="16" height="2.2" rx="1"/><rect x="4" y="11" width="16" height="2.2" rx="1"/><rect x="4" y="16" width="16" height="2.2" rx="1"/></svg>
+        </button>
+      </div>
+      <nav id="tools">
+        <div class="dd" id="check-dd">
+          <button class="dd-btn">Check <span class="caret">▾</span></button>
+          <div class="dd-menu hidden">
+            <button data-scope="cube">Cube</button>
+            <button data-scope="word">Word</button>
+            <button data-scope="puzzle">Puzzle</button>
+          </div>
+        </div>
+        <div class="dd" id="unveil-dd">
+          <button class="dd-btn">Unveil <span class="caret">▾</span></button>
+          <div class="dd-menu hidden">
+            <button data-scope="cube">Cube</button>
+            <button data-scope="word">Word</button>
+            <button data-scope="puzzle">Puzzle</button>
+          </div>
+        </div>
+        <button id="autocheck" class="switch" aria-pressed="false" title="Mark wrong letters as you type"><i></i>Autocheck</button>
+        <button id="see-cube" class="switch hidden" aria-pressed="false" title="Spin the finished cube any way and look through it one layer at a time"><i></i>See the cube</button>
+      </nav>
+      <div id="diff" title="Difficulty: 5.0 is a typical 5×5×5 Endless cube; each point up is about twice the work"><span class="dn">Difficulty</span><b></b></div>
+      <div id="current-clue"><div class="line"><span class="num"></span><span class="text"></span></div><div id="chips"></div></div>
+      <div id="dock">
+        <div id="pad">
+          <button class="face hidden" data-slot="top"></button>
+          <button class="face hidden" data-slot="left"></button>
+          <canvas id="compass" width="76" height="76"></canvas>
+          <button class="face hidden" data-slot="right"></button>
+          <button class="face hidden" data-slot="bottom"></button>
+        </div>
+        <div id="depth">
+          <input id="layer-slider" type="range" min="0" max="3" step="1" value="0" aria-label="Show one layer at a time" title="Slide to show one layer at a time" />
+          <div id="layers"><button id="out" title="Back out one layer (Return)" aria-label="Back out one layer"><svg viewBox="0 0 16 16"><path d="M10 3 5 8l5 5"/></svg></button><div id="slices"></div><button id="in" title="Go one layer deeper (Space)" aria-label="Go one layer deeper"><svg viewBox="0 0 16 16"><path d="m6 3 5 5-5 5"/></svg></button></div>
+          <button id="home" title="Front face, outer layer (Esc)">↺ Return to front</button>
+        </div>
+      </div>
+      <div id="toast"></div>
+      <div id="progress"><div class="bar"><div class="fill"></div></div><span id="progress-text">0/0 · 0%</span></div>
+    </section>
+    <aside id="panel">
+      <div id="face-tabs"><button data-face="front">Front</button><button data-face="side">Side</button><button data-face="top">Top</button></div>
+      <div id="clues">
+        <div class="dir"><h3></h3><ol></ol></div>
+        <div class="dir"><h3></h3><ol></ol></div>
+      </div>
+    </aside>
+    <div id="paused" class="hidden"><div><h2>Paused</h2><p id="paused-no"></p><button id="resume" class="primary">Resume</button></div></div>
+  </main>
+
+  <div id="menu">
+    <div class="drag"></div>
+    <div class="menu-col">
+      <h1 class="wordmark" aria-label="Deepword"><span class="deep">DEEP</span><span class="word">WORD</span></h1>
+      <div id="m-main">
+        <div class="menu-list play">
+          <button id="m-continue" class="hidden">Continue <small></small></button>
+          <button id="m-daily">Daily 3’s <small></small></button>
+          <button id="m-special">Daily Special <small></small></button>
+          <div class="endless-row"><button id="m-endless">Endless</button>
+            <div class="sizes" id="m-size"><button data-size="3"><span>3’s</span></button><button data-size="4"><span>4’s</span></button><button data-size="5"><span>5’s</span></button></div></div>
+          <button id="m-number">Puzzle Number</button>
+        </div>
+        <div class="menu-list minor">
+          <button id="m-how">How to play</button>
+          <button id="m-stats-btn">Personal Stats</button>
+          <button id="m-settings">Settings</button>
+          <button id="m-quit" class="hidden">Quit</button>
+        </div>
+      </div>
+      <div id="m-howto" class="hidden">
+        <h2>How to play</h2>
+        <dl>
+          <dt>Faces</dt><dd>The cube reads from three faces: Front (blue), Side (red) and Top (yellow). Each is numbered on its own: Front 1, 2, 3…, Side a, b, c…, Top i, ii, iii…</dd>
+          <dt>Clues</dt><dd>Every word reads on two faces and has a different clue on each, so turning the cube gives you another hint.</dd>
+          <dt>Dailies</dt><dd>A new Daily 3’s and a new Daily Special every day at midnight Eastern. The Special is a box of a different shape each day, built around one or two long answers. Every puzzle has a number: type it in on the menu to play it again or to send to a friend.</dd>
+          <dt>Turn the cube</dt><dd>Arrow keys or the colored arrows around the little cube go to the face on that side; the Front, Side and Top tabs go straight there. Dragging works too. The cube stays on the square you picked.</dd>
+          <dt>Go in and out</dt><dd>Two-finger scroll, Space (deeper) and Return (back out), or the arrows and layer slices beside the little cube.</dd>
+          <dt>Pick a word</dt><dd>Click a cell. Click it again to switch between its words on this face. Double-click the selected cell to turn the cube to the next face (Front, Side, Top) and see the square from there. Tab goes to the next clue.</dd>
+          <dt>See the cube</dt><dd>Once it’s solved, turn the finished cube any way with a drag or the arrow keys, even round to its back, where the letters read mirrored as if through glass. Slide above the layer slices to see one layer at a time.</dd>
+          <dt>Check and Unveil</dt><dd>For one cube, one word, or the whole puzzle. Wrong letters turn red; unveiled letters are blue. Autocheck marks wrong letters as you type.</dd>
+          <dt>Get unstuck</dt><dd>Esc or "Return to front" goes back to the front face, outer layer.</dd>
+        </dl>
+        <button class="back">← Back</button>
+      </div>
+      <div id="m-stats" class="hidden">
+        <h2>Personal Stats</h2>
+        <div id="stats-body"></div>
+        <button class="back">← Back</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="solved" class="modal hidden"><div class="card"><h2>Solved</h2><p id="solved-time"></p><p id="solved-help" class="dim"></p>
+    <div class="row"><button id="solved-view">See the cube</button><button id="solved-menu">Main menu</button><button id="solved-next" class="primary">Next cube</button></div></div></div>
+  <div id="notquite" class="modal hidden"><div class="card"><h2>Not quite…</h2><p>Every cube is filled in, but some letters are wrong.</p>
+    <div class="row"><button id="nq-check">Check puzzle</button><button id="nq-close" class="primary">Keep going</button></div></div></div>
+  <div id="confirm" class="modal hidden"><div class="card"><h2></h2><p></p>
+    <div class="row"><button id="confirm-cancel">Cancel</button><button id="confirm-ok" class="primary"></button></div></div></div>
+  <div id="leave" class="modal hidden"><div class="card"><h2>Leave this cube?</h2><p>Your progress is saved. Pick up right where you left off with Continue on the main menu.</p>
+    <div class="row"><button id="leave-stay">Keep playing</button><button id="leave-go" class="primary">Main menu</button></div></div></div>
+  <div id="numpop" class="modal dark hidden"><form id="num-form" autocomplete="off"><h2>Puzzle Number</h2>
+    <input id="num-in" inputmode="numeric" maxlength="6" spellcheck="false" placeholder="#" aria-label="Puzzle number" />
+    <p id="num-msg"></p>
+    <div class="row"><button type="button" id="num-cancel">Cancel</button><button type="submit" class="primary">Play</button></div></form></div>
+  <div id="settings" class="modal hidden"><div class="card left"><h2>Settings</h2>
+    <label class="opt"><input type="checkbox" id="hide-timer" /> <span><b>Hide timer</b></span></label>
+    <label class="opt"><input type="checkbox" id="jump-next" /> <span><b>Jump to next empty word</b><small>When you finish a word, move on to the next word with empty squares</small></span></label>
+    <div class="row"><button id="settings-close" class="primary">Done</button></div></div></div>
+</div>
+</body>
+</html>
