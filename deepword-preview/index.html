@@ -2,11 +2,13 @@
 <html lang="en">
 <head>
 <meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
 <meta name="robots" content="noindex, nofollow" />
 <title>Deepword</title>
-  <script type="module" crossorigin src="./assets/index-C4piGGbk.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-U3z5FMWH.css">
+<link rel="icon" type="image/svg+xml" href="./icon.svg" />
+<link rel="apple-touch-icon" href="./icon-180.png" />
+  <script type="module" crossorigin src="./assets/index-BPXCVMrn.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-OZcmiiwu.css">
 </head>
 <body class="in-menu">
 <div id="app">
@@ -28,6 +30,13 @@
         </button>
       </div>
       <nav id="tools">
+        <div class="dd" id="help-dd"><!-- phones: Check and Unveil in one menu -->
+          <button class="dd-btn">Help <span class="caret">▾</span></button>
+          <div class="dd-menu hidden">
+            <div class="dd-row"><span>Check</span><button data-act="check" data-scope="cube">Cube</button><button data-act="check" data-scope="word">Word</button><button data-act="check" data-scope="puzzle">Puzzle</button></div>
+            <div class="dd-row"><span>Unveil</span><button data-act="unveil" data-scope="cube">Cube</button><button data-act="unveil" data-scope="word">Word</button><button data-act="unveil" data-scope="puzzle">Puzzle</button></div>
+          </div>
+        </div>
         <div class="dd" id="check-dd">
           <button class="dd-btn">Check <span class="caret">▾</span></button>
           <div class="dd-menu hidden">
@@ -48,8 +57,8 @@
         <button id="autocheck" class="switch" aria-pressed="false" title="Mark wrong letters as you type"><i></i>Autocheck</button>
         <button id="see-cube" class="switch hidden" aria-pressed="false" title="Spin the finished cube any way and look through it one layer at a time"><i></i>See the cube</button>
       </nav>
-      <div id="diff" title="Difficulty: 5.0 is a typical 5×5×5 Endless cube; each point up is about twice the work"><span class="dn">Difficulty</span><b></b></div>
-      <div id="current-clue"><div class="line"><span class="num"></span><span class="text"></span></div><div id="chips"></div><div id="coach" class="hidden" role="status"></div></div>
+      <div id="diff" title="Difficulty, 1 to 5: how hard the clues are and how unfamiliar the answers are. It doesn’t count the size of the puzzle."><span class="dn">Difficulty</span><b></b></div>
+      <div id="current-clue"><div class="line"><span class="num"></span><span class="text"></span></div><div id="chips"></div></div>
       <div id="dock">
         <div id="pad">
           <button class="face hidden" data-slot="top"></button>
@@ -65,10 +74,16 @@
         </div>
       </div>
       <div id="toast"></div>
+      <!-- tutorial (main.ts): the swipe and scroll hints -->
+      <div id="tu-swipe" aria-hidden="true"><svg viewBox="0 0 400 44"><path d="M6 15h340V2l48 20-48 20V29H6z"/></svg></div>
+      <div id="tu-scroll" aria-hidden="true"><svg viewBox="0 0 40 120"><path class="up" d="M9 30 20 16l11 14"/><rect x="11" y="44" width="18" height="32" rx="9"/><path class="wheel" d="M20 52v8"/><path class="dn" d="M9 90l11 14 11-14"/></svg></div>
       <div id="progress"><div class="bar"><div class="fill"></div></div><span id="progress-text">0/0 · 0%</span></div>
     </section>
+    <!-- phone layout: the clue bar and a keyboard under the cube (main.ts builds the keys) -->
+    <div id="phonebar"><button id="pb-prev" aria-label="Previous clue">‹</button><button id="pb-clue"><span class="num"></span><span class="text"></span></button><button id="pb-next" aria-label="Next clue">›</button></div>
+    <div id="kbd" aria-label="Keyboard"></div>
     <aside id="panel">
-      <div id="face-tabs"><button data-face="front">Front</button><button data-face="side">Side</button><button data-face="top">Top</button></div>
+      <div id="face-tabs"><button data-face="front">Front<span class="left"></span></button><button data-face="side">Side<span class="left"></span></button><button data-face="top">Top<span class="left"></span></button></div>
       <div id="clues">
         <div class="dir"><h3></h3><ol></ol></div>
         <div class="dir"><h3></h3><ol></ol></div>
@@ -82,13 +97,15 @@
     <div class="menu-col">
       <h1 class="wordmark" aria-label="Deepword"><span class="deep">DEEP</span><span class="word">WORD</span></h1>
       <div id="m-main">
+        <p id="m-date"></p>
         <div class="menu-list play">
           <button id="m-continue" class="hidden">Continue <small></small></button>
+          <button id="m-endless" aria-disabled="true">Endless <small>coming soon</small></button><!-- the long, run-based mode: not built yet -->
           <button id="m-daily">Daily 3’s <small></small></button>
           <button id="m-special">Daily Special <small></small></button>
-          <div class="endless-row"><button id="m-endless">Endless</button>
-            <div class="sizes" id="m-size"><button data-size="3"><span>3’s</span></button><button data-size="4"><span>4’s</span></button><button data-size="5"><span>5’s</span></button><button data-size="41" title="The first 4's, kept for now"><span>4’s Original</span></button></div></div>
-          <button id="m-number">Puzzle Number</button>
+          <div class="free-row"><button id="m-free">Free Play</button>
+            <div class="sizes" id="m-size"><button data-size="3"><span>3’s</span></button><button data-size="4"><span>4’s</span></button><button data-size="5"><span>5’s</span></button></div></div>
+          <button id="m-number" class="hidden">Puzzle Number</button><!-- hidden for now (Dec 13); the feature still works -->
         </div>
         <div class="menu-list minor">
           <button id="m-how">Tutorial</button>
@@ -122,6 +139,11 @@
 
   <div id="solved" class="modal hidden"><div class="card"><h2>Solved</h2><p id="solved-time"></p><p id="solved-help" class="dim"></p>
     <div class="row"><button id="solved-view">See the cube</button><button id="solved-menu">Main menu</button><button id="solved-next" class="primary">Next cube</button></div></div></div>
+  <div id="tu-done" class="modal hidden"><div class="card"><h2>That’s it! Have fun!</h2>
+    <div class="row"><button id="tu-again">Restart tutorial</button><button id="tu-menu" class="primary">Main menu</button></div></div></div>
+  <div id="tu-shield" class="hidden"></div>
+  <div id="tu-bubble" role="status"></div>
+  <button id="tu-skip" class="hidden" aria-label="Skip tutorial" title="Skip tutorial (Esc)"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></svg></button>
   <div id="notquite" class="modal hidden"><div class="card"><h2>Not quite…</h2><p>Every cube is filled in, but some letters are wrong.</p>
     <div class="row"><button id="nq-check">Check puzzle</button><button id="nq-close" class="primary">Keep going</button></div></div></div>
   <div id="confirm" class="modal hidden"><div class="card"><h2></h2><p></p>
@@ -134,8 +156,10 @@
     <div class="row"><button type="button" id="num-cancel">Cancel</button><button type="submit" class="primary">Play</button></div></form></div>
   <div id="settings" class="modal hidden"><div class="card left"><h2>Settings</h2>
     <label class="opt"><input type="checkbox" id="hide-timer" /> <span><b>Hide timer</b></span></label>
-    <label class="opt"><input type="checkbox" id="hollow" /> <span><b>Hollow blocks</b><small>Black squares turn see-through, so you can look between the letters into the cube</small></span></label>
+    <label class="opt"><input type="checkbox" id="hollow" /> <span><b>Hollow blocks</b></span></label>
     <label class="opt"><input type="checkbox" id="jump-next" /> <span><b>Jump to next empty word</b><small>When you finish a word, move on to the next word with empty squares</small></span></label>
+    <label class="opt"><input type="checkbox" id="hide-done" /> <span><b>Hide finished clues</b></span></label>
+    <div class="pick"><b>Main menu</b><span id="pick-menu"><button data-v="random">Random</button><button data-v="cube">Cube</button><button data-v="grid">Grid</button><button data-v="city">City</button></span></div>
     <div class="row"><button id="settings-close" class="primary">Done</button></div></div></div>
 </div>
 </body>
