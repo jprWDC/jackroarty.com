@@ -7,8 +7,8 @@
 <title>Deepword</title>
 <link rel="icon" type="image/svg+xml" href="./icon.svg" />
 <link rel="apple-touch-icon" href="./icon-180.png" />
-  <script type="module" crossorigin src="./assets/index-CL485tp6.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-GqbU-wxn.css">
+  <script type="module" crossorigin src="./assets/index-WWUDdaq-.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-DtrnS7Y8.css">
 </head>
 <body class="in-menu opening">
 <!-- the opening (src/opening.ts): black from the first moment, so the menu never shows before it -->
@@ -20,14 +20,14 @@
       <div id="drag"></div>
       <div id="hud">
         <span id="clock"><span id="t-pay" aria-hidden="true"></span><span id="t-add" aria-hidden="true"></span><span id="timer">0:00</span></span>
-        <button id="pause" class="icon" title="Pause">
+        <button id="pause" class="icon" aria-label="Pause">
           <svg class="i-pause" viewBox="0 0 24 24"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>
           <svg class="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg>
         </button>
-        <button id="settings-btn" class="icon" title="Settings">
+        <button id="settings-btn" class="icon" aria-label="Settings">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="9" stroke-width="3" stroke-dasharray="3.3 3.77"/><circle cx="12" cy="12" r="5.8" stroke-width="3.2"/></svg>
         </button>
-        <button id="menu-btn" class="icon" title="Main menu">
+        <button id="menu-btn" class="icon" aria-label="Main menu">
           <svg viewBox="0 0 24 24"><rect x="4" y="6" width="16" height="2.2" rx="1"/><rect x="4" y="11" width="16" height="2.2" rx="1"/><rect x="4" y="16" width="16" height="2.2" rx="1"/></svg>
         </button>
       </div>
@@ -55,11 +55,11 @@
             <button data-scope="puzzle">Puzzle</button>
           </div>
         </div>
-        <button id="next-wrong" class="hidden" title="Go to the next wrong letter, starting from where you are"><i></i>Wrong letters <b></b> ›</button>
-        <button id="autocheck" class="switch" aria-pressed="false" title="Mark wrong letters as you type"><i></i>Autocheck</button>
-        <button id="see-cube" class="switch hidden" aria-pressed="false" title="Spin the finished cube any way and look through it one layer at a time"><i></i>See the cube</button>
+        <button id="next-wrong" class="hidden" aria-label="Go to the next wrong letter, starting from where you are"><i></i>Wrong letters <b></b> ›</button>
+        <button id="autocheck" class="switch" aria-pressed="false" aria-label="Mark wrong letters as you type"><i></i>Autocheck</button>
+        <button id="see-cube" class="switch hidden" aria-pressed="false" aria-label="Spin the finished cube any way and look through it one layer at a time"><i></i>See the cube</button>
       </nav>
-      <div id="diff" title="Difficulty, 1 to 5: how hard the clues are and how unfamiliar the answers are. It doesn’t count the size of the puzzle."><span class="dn">Difficulty</span><b></b></div>
+      <div id="diff" aria-label="Difficulty, 1 to 5: how hard the clues are and how unfamiliar the answers are. It doesn’t count the size of the puzzle."><span class="dn">Difficulty</span><b></b></div>
       <div id="current-clue"><div class="line"><span class="num"></span><span class="text"></span></div><div id="chips"></div></div>
       <div id="dock">
         <div id="pad">
@@ -70,9 +70,9 @@
           <button class="face hidden" data-slot="bottom"></button>
         </div>
         <div id="depth">
-          <input id="layer-slider" type="range" min="0" max="3" step="1" value="0" aria-label="Show one layer at a time" title="Slide to show one layer at a time" />
-          <div id="layers"><button id="out" title="Back out one layer (Return)" aria-label="Back out one layer"><svg viewBox="0 0 16 16"><path d="M10 3 5 8l5 5"/></svg></button><div id="slices"></div><button id="in" title="Go one layer deeper (Space)" aria-label="Go one layer deeper"><svg viewBox="0 0 16 16"><path d="m6 3 5 5-5 5"/></svg></button></div>
-          <button id="home" title="Front face, outer layer (Esc)">↺ Return to front</button>
+          <input id="layer-slider" type="range" min="0" max="3" step="1" value="0" aria-label="Show one layer at a time" />
+          <div id="layers"><button id="out" aria-label="Back out one layer"></button><div id="slices"></div><button id="in" aria-label="Go one layer deeper"></button></div>
+          <button id="home" aria-label="Return to front"></button>
         </div>
       </div>
       <div id="toast"></div>
@@ -82,12 +82,13 @@
       <!-- Endless (main.ts): money and typefaces down the left, earned letters along the top -->
       <div id="e-hud"><div id="e-row"></div>
         <div id="e-side"><div id="e-cash"></div><div id="e-faces"></div></div>
-        <div id="e-points"><div id="e-money"></div><div id="meter" aria-hidden="true"><div class="track"><div class="fill"></div></div></div></div>
+        <div id="e-points"><div id="e-money"></div><div id="meter" aria-hidden="true"><div class="track pxt"><i></i><i class="met"></i></div></div></div>
         <!-- what Points buy: the clue of the word you're on, and time, which trades back for Points too -->
-        <div id="desk"><button id="buy" tabindex="-1" title="Uncover the clue of the word you’re on (Tab)"><span>Buy Clue</span><b></b></button>
-          <div class="swap"><button id="get-time" tabindex="-1" title="Trade Points for time"><b>+0:15</b><small></small></button><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 7h12M11.5 3.5 15 7M17 13H5M8.5 16.5 5 13"/></svg><button id="get-pts" tabindex="-1" title="Trade time for Points"><b></b><small>−0:15</small></button></div></div>
-        <div id="e-admin"><button id="e-unlock" class="mini" title="Admin, for now: uncover every clue on this cube">Unlock All</button><button id="e-complete" class="mini" title="Admin, for now: finish this cube">Complete</button></div></div>
-      <div id="progress"><div class="bar"><div class="fill"></div></div><span id="progress-text">0/0 · 0%</span></div>
+        <div id="desk"><button id="buy" tabindex="-1" aria-label="Uncover the clue of the word you’re on (Tab)"><span>Buy Clue</span><b></b></button>
+          <div class="swap"><button id="get-time" tabindex="-1" aria-label="Trade Points for time"><b>+0:15</b><small></small></button><span class="swap-px" aria-hidden="true"></span><button id="get-pts" tabindex="-1" aria-label="Trade time for Points"><b></b><small>−0:15</small></button></div></div>
+        <div id="e-admin"><button id="e-tutorial" class="mini" aria-label="Admin, for now: play the Endless tutorial, its second half when the paper comes">Tutorial</button><button id="e-unlock" class="mini" aria-label="Admin, for now: uncover every clue on this cube">Unlock All</button><button id="e-complete" class="mini" aria-label="Admin, for now: finish this cube">Complete</button></div></div>
+      <!-- the top of the paper this puzzle is in, and how much of it is filled in (masthead.ts) -->
+      <div id="progress"><canvas class="np"></canvas><div class="mh"><span class="vol"></span><div class="rule"><canvas class="pen-line" aria-hidden="true"></canvas></div><span id="progress-text"></span></div></div>
     </section>
     <!-- phone layout: the clue bar and a keyboard under the cube (main.ts builds the keys) -->
     <div id="phonebar"><button id="pb-prev" aria-label="Previous clue">‹</button><button id="pb-clue"><span class="num"></span><span class="text"></span></button><button id="pb-next" aria-label="Next clue">›</button></div>
@@ -99,30 +100,32 @@
         <div class="dir"><h3></h3><ol></ol></div>
       </div>
     </aside>
-    <div id="paused" class="hidden"><div><h2>Paused</h2><p id="paused-no"></p><button id="resume" class="primary">Resume</button></div></div>
+    <div id="paused" class="hidden"><div><h2>Paused</h2><button id="resume" class="pen primary">Resume</button></div></div>
   </main>
 
   <div id="menu">
     <div class="drag"></div>
     <div class="menu-col">
       <h1 class="wordmark" aria-label="Deepword"><span class="deep">DEEP</span><span class="word">WORD</span></h1>
+      <button id="m-back" class="back hidden">← Back</button>
       <div id="m-main">
         <p id="m-date"></p>
         <div class="menu-list play">
-          <button id="m-continue" class="hidden">Continue <small></small></button>
-          <div class="endless-row"><button id="m-endless">Endless <small></small></button><span id="m-newrun-wrap" class="hidden"><span class="bar" aria-hidden="true">|</span><button id="m-newrun">New run</button></span></div>
+          <div class="endless-row"><button id="m-endless"><span>Endless</span> <small></small></button><span id="m-newrun-wrap" class="again hidden"><span class="bar" aria-hidden="true">|</span><button id="m-newrun">New Run</button></span></div>
           <button id="m-daily">Daily 3’s <small></small></button>
           <button id="m-special">Daily Special <small></small></button>
           <div class="free-row"><button id="m-free">Free Play</button>
-            <div class="sizes" id="m-size"><button data-size="3"><span>3’s</span></button><button data-size="4"><span>4’s</span></button><button data-size="5"><span>5’s</span></button></div></div>
+            <div class="sizes" id="m-size"><button data-size="3"><span>3’s</span></button><button data-size="4"><span>4’s</span></button><button data-size="5"><span>5’s</span></button></div><small id="m-free-note"></small><span id="m-newfree-wrap" class="again hidden"><span class="bar" aria-hidden="true">|</span><button id="m-newfree">New Puzzle</button></span></div>
           <button id="m-number" class="hidden">Puzzle Number</button><!-- hidden for now (Dec 13); the feature still works -->
         </div>
         <div class="menu-list minor">
           <button id="m-how">Tutorial</button>
-          <button id="m-coll-btn">Collection</button>
+          <button id="m-coll-btn">Endless Collection</button>
+          <button id="m-pass-btn">Passport</button>
           <button id="m-stats-btn">Personal Stats</button>
           <button id="m-visuals">Visuals</button>
           <button id="m-settings">Settings</button>
+          <button id="m-credits-btn">Credits</button>
           <button id="m-quit" class="hidden">Quit</button>
         </div>
       </div>
@@ -137,48 +140,49 @@
           <dt>Pick a word</dt><dd>Click a cell. Click it again to switch between its words on this face. Double-click the selected cell to turn the cube to the next face (Front, Side, Top) and see the square from there. Tab goes to the next clue.</dd>
           <dt>See the cube</dt><dd>Once it’s solved, turn the finished cube any way with a drag or the arrow keys, even round to its back, where the letters read mirrored as if through glass. Slide above the layer slices to see one layer at a time.</dd>
           <dt>Check and Unveil</dt><dd>For one cube, one word, or the whole puzzle. Wrong letters turn red; unveiled letters are blue. Autocheck marks wrong letters as you type.</dd>
-          <dt>Get unstuck</dt><dd>Esc or "Return to front" goes back to the front face, outer layer.</dd>
+          <dt>Get unstuck</dt><dd>"Return to front" goes back to the front face, outer layer. Esc pauses the game, and Esc again goes on.</dd>
         </dl>
-        <button class="back">← Back</button>
+      </div>
+      <div id="m-credits" class="hidden">
+        <h2>Credits</h2>
+        <div id="credits-body"></div>
       </div>
       <div id="m-coll" class="hidden">
-        <h2>Collection</h2>
+        <h2>Endless Collection</h2>
         <div class="tabs" role="tablist"><button role="tab" data-tab="papers">Papers</button><button role="tab" data-tab="accents">Accents <small></small></button><button role="tab" data-tab="coupons">Coupons <small></small></button><button role="tab" data-tab="ads">Classifieds <small></small></button><button role="tab" data-tab="letters">Letters</button></div>
         <p id="coll-note" aria-live="polite"></p>
         <div id="coll-body"></div>
-        <button class="back">← Back</button>
       </div>
       <div id="m-stats" class="hidden">
         <h2>Personal Stats</h2>
         <div id="stats-body"></div>
-        <button class="back">← Back</button>
       </div>
     </div>
   </div>
 
   <div id="solved" class="modal hidden"><div class="card"><h2>Solved</h2><p id="solved-time"></p><p id="solved-help" class="dim"></p>
-    <div class="row"><button id="solved-view">See the cube</button><button id="solved-share">Share</button><button id="solved-menu">Main menu</button><button id="solved-next" class="primary">Next cube</button></div></div></div>
+    <div class="row"><button id="solved-view" class="pen">See the cube</button><button id="solved-share" class="pen">Share</button><button id="solved-menu" class="pen">Main menu</button><button id="solved-next" class="pen primary">Next cube</button></div></div></div>
   <div id="tu-done" class="modal hidden"><div class="card"><h2>That’s it! Have fun!</h2>
-    <div class="row"><button id="tu-again">Restart tutorial</button><button id="tu-menu" class="primary">Main menu</button></div></div></div>
+    <div class="row"><button id="tu-again" class="pen">Restart tutorial</button><button id="tu-menu" class="pen primary">Main menu</button></div></div></div>
   <div id="tu-shield" class="hidden"></div>
   <div id="tu-bubble" role="status"></div>
-  <button id="tu-skip" class="hidden" aria-label="Skip tutorial" title="Skip tutorial (Esc)"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></svg></button>
+  <button id="tu-skip" class="hidden" aria-label="Skip tutorial"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></svg></button>
   <div id="notquite" class="modal hidden"><div class="card"><h2>Not quite…</h2><p>Every cube is filled in, but some letters are wrong.</p>
-    <div class="row"><button id="nq-check">Check puzzle</button><button id="nq-close" class="primary">Keep going</button></div></div></div>
+    <div class="row"><button id="nq-check" class="pen">Check puzzle</button><button id="nq-close" class="pen primary">Keep going</button></div></div></div>
   <div id="confirm" class="modal hidden"><div class="card"><h2></h2><p></p>
-    <div class="row"><button id="confirm-cancel">Cancel</button><button id="confirm-ok" class="primary"></button></div></div></div>
-  <div id="leave" class="modal hidden"><div class="card"><h2>Leave this cube?</h2><p>Your progress is saved. Pick up right where you left off with Continue on the main menu.</p>
-    <div class="row"><button id="leave-stay">Keep playing</button><button id="leave-go" class="primary">Main menu</button></div></div></div>
+    <div class="row"><button id="confirm-cancel" class="pen">Cancel</button><button id="confirm-ok" class="pen primary"></button></div></div></div>
+  <div id="leave" class="modal hidden"><div class="card"><h2>Leave this cube?</h2><p>Your progress is saved. Pick up right where you left off from the main menu.</p>
+    <div class="row"><button id="leave-stay" class="pen">Keep playing</button><button id="leave-go" class="pen primary">Main menu</button></div></div></div>
   <div id="numpop" class="modal dark hidden"><form id="num-form" autocomplete="off"><h2>Puzzle Number</h2>
     <input id="num-in" inputmode="numeric" maxlength="6" spellcheck="false" placeholder="#" aria-label="Puzzle number" />
     <p id="num-msg"></p>
-    <div class="row"><button type="button" id="num-cancel">Cancel</button><button type="submit" class="primary">Play</button></div></form></div>
+    <div class="row"><button type="button" id="num-cancel" class="pen">Cancel</button><button type="submit" class="pen primary">Play</button></div></form></div>
   <!-- Endless: a finished cube's dollars added up, before the paper (main.ts settle) -->
-  <div id="settle" class="hidden"><div class="slip"></div></div>
-  <div id="paper" class="hidden"><div class="sheet-wrap"><div class="sheet">
-    <header class="mast"><div class="ear"><span>Next Edition</span><b></b></div><div class="head"><h1 class="title"></h1><div class="dateline"></div></div></header>
+  <div id="settle" class="hidden"><div class="slip-wrap"><canvas class="np"></canvas><div class="slip"></div></div></div>
+  <div id="paper" class="hidden"><div class="sheet-wrap"><canvas class="np"></canvas><canvas class="np more"></canvas><div class="sheet">
+    <header class="mast"><h1 class="head"><img alt="" draggable="false"></h1><div class="line"><span class="vol"></span><span class="section"></span><span class="ear"><span>Next Edition</span> <b></b></span></div></header>
     <div class="page"></div></div>
-    <button class="curl" aria-label="Next section"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h8.5M8 4.5 11.5 8 8 11.5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div></div>
+    <button class="curl" aria-label="Next section"></button></div></div>
   <!-- Endless: the papers, side by side, to pick one for a new run (main.ts openPapers) -->
   <div id="papers" class="modal dark hidden"><div class="pick">
     <h2>Subscribe to a Paper</h2>
@@ -187,13 +191,18 @@
       <button class="nav next" aria-label="Next paper"><svg viewBox="0 0 16 16"><path d="m6 3 5 5-5 5"/></svg></button></div>
     <div class="stars" role="radiogroup" aria-label="Difficulty"></div>
     <p class="note"></p>
-    <div class="row"><button id="papers-cancel">Cancel</button><button id="papers-go" class="primary">Subscribe</button></div></div></div>
+    <div class="row"><button id="papers-cancel" class="pen">Cancel</button><button id="papers-go" class="pen primary">Subscribe</button></div></div></div>
+  <div id="passport" class="modal dark hidden"><div class="pick">
+    <div class="deck"><button class="nav prev" aria-label="Previous page"><svg viewBox="0 0 16 16"><path d="M10 3 5 8l5 5"/></svg></button>
+      <div class="book"></div>
+      <button class="nav next" aria-label="Next page"><svg viewBox="0 0 16 16"><path d="m6 3 5 5-5 5"/></svg></button></div>
+    <div class="row"><button class="nav prev" aria-label="Previous page"><svg viewBox="0 0 16 16"><path d="M10 3 5 8l5 5"/></svg></button><button id="passport-close" class="pen">Close</button><button class="nav next" aria-label="Next page"><svg viewBox="0 0 16 16"><path d="m6 3 5 5-5 5"/></svg></button></div></div></div>
   <div id="visuals" class="modal hidden"><div class="card left"><h2>Visuals</h2>
     <label class="opt"><input type="checkbox" id="plain-room" /> <span><b>Plain background</b></span></label>
     <label class="opt"><input type="checkbox" id="v-calm" /> <span><b>Reduced motion</b></span></label>
     <label class="opt"><input type="checkbox" id="v-big" /> <span><b>Larger clue text</b></span></label>
     <label class="opt"><input type="checkbox" id="v-friendly" /> <span><b>Colorblind-friendly faces</b><small>Front, Side and Top in colors that are easier to tell apart</small></span></label>
-    <div class="row"><button id="visuals-close" class="primary">Done</button></div></div></div>
+    <div class="row"><button id="visuals-close" class="pen primary">Done</button></div></div></div>
   <div id="settings" class="modal hidden"><div class="card left"><h2>Settings</h2>
     <label class="opt"><input type="checkbox" id="hide-timer" /> <span><b>Hide timer</b></span></label>
     <label class="opt"><input type="checkbox" id="hollow" /> <span><b>Hollow blocks</b></span></label>
@@ -205,7 +214,7 @@
       <div class="sl fine"><i class="fill"></i><i class="knob"></i><input type="range" id="music" min="0" max="100" step="5" aria-label="Music" /></div></div>
     <div class="opt slide"><b>Sound Effects</b><span id="effects-is"></span>
       <div class="sl fine"><i class="fill"></i><i class="knob"></i><input type="range" id="effects" min="0" max="100" step="5" aria-label="Sound Effects" /></div></div>
-    <div class="row"><button id="settings-close" class="primary">Done</button></div></div></div>
+    <div class="row"><button id="settings-close" class="pen primary">Done</button></div></div></div>
 </div>
 </body>
 </html>
